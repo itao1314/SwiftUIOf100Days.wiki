@@ -26,3 +26,19 @@ struct ContentView: View {
 }
 ```
 `tapCount`是`ContentView`的属性，在`Swift`中`struct`是常量，是不能够被改变的。`self.tapCount += 1`是不能被编译的，加上`@State`关键字修饰就可以被改变了。苹果官方建议`@State`用来修饰一个`View`中的普通属性，所以一般结合`private`一起使用：`@State private var tapCount = 0`。
+## `SwiftUI`中的双向绑定
+>`SwiftUI`使用一个`$`符号来标记这个地方是一个双向绑定。
+```Swift
+struct ContentView: View {
+    
+   @State private var name = ""
+    
+    var body: some View {
+        Form {
+            // TextField既可以展示name的值，也可以将输入的值写入到name中，这就是双向绑定
+            TextField("Enter you name", text: $name)
+            Text("Your name is \(name)")
+        }
+    }
+}
+```
